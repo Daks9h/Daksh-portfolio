@@ -163,16 +163,31 @@ export default function ForgeIntroSplash({ onComplete }) {
         return;
       }
 
+      const fromCenterX = from.left + from.width / 2;
+      const fromCenterY = from.top + from.height / 2;
+      const toCenterX = to.left + to.width / 2;
+      const toCenterY = to.top + to.height / 2;
+
+      // Fit cleanly inside the exact navbar brand glyph box between [[ and ]]
+      const targetScale = Math.min(to.width / from.width, to.height / from.height);
+
+      // Reveal the real navbar logo smoothly right as the flying wordmark docks
+      later(FLIGHT_DURATION * 0.78, () => {
+        document.body.removeAttribute('data-splash');
+      });
+
       animate(
         word,
         {
-          x: [0, to.left - from.left],
-          y: [0, to.top - from.top],
-          scale: [1, to.height / from.height],
+          x: [0, toCenterX - fromCenterX],
+          y: [0, toCenterY - fromCenterY],
+          scale: [1, targetScale],
+          opacity: [1, 1, 0],
         },
         {
           duration: FLIGHT_DURATION,
-          ease: [0.7, 0, 0.2, 1],
+          ease: [0.65, 0, 0.2, 1],
+          opacity: { duration: FLIGHT_DURATION, times: [0, 0.78, 1], ease: 'easeOut' },
         }
       ).then(finish);
     };
@@ -270,7 +285,7 @@ export default function ForgeIntroSplash({ onComplete }) {
         {/* Wordmark Container */}
         <div
           ref={wordRef}
-          className="fg-logo fg-splash-word text-white relative flex items-baseline origin-top-left leading-none tracking-wider sm:tracking-widest"
+          className="fg-logo fg-splash-word text-white font-bold relative flex items-baseline origin-center leading-none tracking-wider sm:tracking-widest"
         >
           {/* Anvil Line: Glowing horizontal cyan bar against which letters are forged */}
           <motion.span

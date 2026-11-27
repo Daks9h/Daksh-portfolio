@@ -49,9 +49,12 @@
 }
 
 /* While splash is active on the page, the target navbar brand mark waits hidden so the flying wordmark docks right into it */
+#navbar-brand-logo {
+  transition: opacity 0.22s ease, color 0.2s ease;
+}
+
 body[data-splash='on'] #navbar-brand-logo {
   opacity: 0 !important;
-  transition: opacity 0.2s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -111,11 +111,10 @@ const Sparks = ({ seed, count, at, go }) => {
  * Once forged, the wordmark takes flight and docks directly into the navbar logo [[ DAKSH.L ]].
  */
 export default function ForgeIntroSplash({ onComplete }) {
-  const [stage, setStage] = useState('dark'); // 'dark' | 'forge' | 'handoff' | 'skip' | 'done'
+  const [stage, setStage] = useState('dark'); // 'dark' | 'forge' | 'handoff' | 'done'
   const rootRef = useRef(null);
   const wordRef = useRef(null);
   const shakeX = useMotionValue(0);
-  const skipRef = useRef(() => {});
   const shouldReduceMotion = useReducedMotion();
 
   const go = stage === 'forge' || stage === 'handoff';
@@ -219,30 +218,9 @@ export default function ForgeIntroSplash({ onComplete }) {
     }
     later(0.2, start);
 
-    // Skip handler: clicking or pressing any key gracefully fades the intro
-    const handleSkip = () => {
-      if (handed) return;
-      handed = true;
-      started = true;
-      timers.forEach((t) => window.clearTimeout(t));
-      timers.length = 0;
-      setStage('skip');
-      later(0.25, finish);
-    };
-
-    skipRef.current = handleSkip;
-
-    const handleKeyDown = (e) => {
-      // Trigger skip on any key
-      handleSkip();
-    };
-
-    window.addEventListener('keydown', handleKeyDown, { once: true });
-
     return () => {
       cancelled = true;
       timers.forEach((t) => window.clearTimeout(t));
-      window.removeEventListener('keydown', handleKeyDown);
       document.body.removeAttribute('data-splash');
     };
   }, [shouldReduceMotion, onComplete, shakeX]);
@@ -254,15 +232,14 @@ export default function ForgeIntroSplash({ onComplete }) {
       ref={rootRef}
       aria-label="Portfolio Introduction Splash"
       role="presentation"
-      onPointerDown={() => skipRef.current()}
-      className="fg-splash fixed inset-0 z-[100] flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden"
+      className="fg-splash fixed inset-0 z-[100] flex flex-col items-center justify-center select-none overflow-hidden"
     >
       {/* Dark Backdrop: smoothly lifts during flight to uncover the portfolio underneath */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 1 }}
-        animate={{ opacity: stage === 'handoff' || stage === 'skip' ? 0 : 1 }}
-        transition={{ duration: stage === 'skip' ? 0.25 : FLIGHT_DURATION * 0.85, ease: 'easeInOut' }}
+        animate={{ opacity: stage === 'handoff' ? 0 : 1 }}
+        transition={{ duration: FLIGHT_DURATION * 0.85, ease: 'easeInOut' }}
         className="absolute inset-0 bg-[#07090e]"
       />
 
@@ -278,8 +255,6 @@ export default function ForgeIntroSplash({ onComplete }) {
       {/* Camera Jolt Container: shakes with each hammer blow */}
       <motion.div
         style={{ x: shakeX }}
-        animate={{ opacity: stage === 'skip' ? 0 : 1 }}
-        transition={{ duration: 0.2 }}
         className="relative flex flex-col items-center pointer-events-none"
       >
         {/* Wordmark Container */}
@@ -417,12 +392,6 @@ export default function ForgeIntroSplash({ onComplete }) {
           FULL-STACK WEB & RAG ARCHITECT
         </motion.p>
       </motion.div>
-
-      {/* Bottom Skip Indicator Hint */}
-      <div className="absolute bottom-6 sm:bottom-8 right-6 sm:right-10 flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-slate-400/60 uppercase tracking-widest pointer-events-auto">
-        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-        <span>Click or [ESC] to skip</span>
-      </div>
     </div>
   );
 }

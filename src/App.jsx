@@ -15,6 +15,7 @@ import NotFound from './sections/NotFound';
 import Footer from './components/Footer';
 import NeuralInference from './components/NeuralInference';
 import ScrollDownIndicator from './components/ScrollDownIndicator';
+import TerminalLoader from './components/TerminalLoader';
 
 const VALID_PAGES = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
 
@@ -41,6 +42,7 @@ const getRouteState = () => {
 
 export default function App() {
   const [routeState, setRouteState] = useState(getRouteState);
+  const [isLoading, setIsLoading] = useState(true);
   const activePage = routeState.page;
 
   useEffect(() => {
@@ -117,6 +119,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#07090e] text-[#f8fafc] font-sans relative selection:bg-cyan-500/25 selection:text-cyan-200 overflow-x-hidden">
+      {/* Fullscreen Terminal Loading Experience before website starts */}
+      {isLoading && <TerminalLoader onComplete={() => setIsLoading(false)} />}
+
       {/* Ambient Aurora & Shifting Matrix Tech Grid Background */}
       <CyberBackground />
 

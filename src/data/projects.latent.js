@@ -8,7 +8,7 @@ const latentMetadata = {
     y: 0.36,
     confidence: '99.1%',
     latency: '< 85ms',
-    pipeline: 'Whisper + pgvector + Groq'
+    pipeline: 'SSE + Gemini + Zod'
   },
   PROJ_02: {
     domain: 'WEB',

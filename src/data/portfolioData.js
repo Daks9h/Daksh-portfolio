@@ -87,25 +87,25 @@ export const portfolioData = {
     {
       id: "PROJ_01",
       year: "2025 – 2026",
-      title: "AI STUDYMATE",
-      subtitle: "Multimodal AI Study Assistant & Chrome Extension",
+      title: "LEARN FASTER",
+      subtitle: "AI Lecture Synthesis & Active Recall Study Platform",
       category: "AI",
-      tags: ["Python", "FastAPI", "Groq API (LLaMA 3.1)", "Faster-Whisper", "Sentence-Transformers", "Supabase pgvector", "Manifest V3", "FFmpeg"],
-      description: "End-to-end RAG study platform and Manifest V3 Chrome extension providing interactive Q&A over YouTube lectures and local audio/video uploads. Features semantic chunking, vector retrieval in Supabase pgvector, and Groq-hosted LLaMA 3.1 synthesis with timestamp citations.",
+      tags: ["React 19", "TypeScript", "Node.js / Express", "Google Gemini", "Tailwind CSS", "Three.js", "SSE Streaming", "Zod", "Ollama"],
+      description: "Full-stack AI study platform that turns YouTube lecture links and raw lecture notes into structured study kits in seconds. Features real-time Server-Sent Events (SSE) streaming, multi-strategy YouTube transcript extraction, Zod-validated JSON synthesis via Google Gemini (with automatic model fallback) or offline Ollama, plus interactive flashcards, Exam Radar, and a Quiz Arena.",
       bullets: [
-        "Built an end-to-end RAG study platform and Manifest V3 Chrome extension for interactive Q&A over YouTube lectures and uploaded video/audio files.",
-        "Engineered a transcription and ingestion pipeline using FFmpeg and faster-whisper for local media, and the YouTube Transcript API for streamed lectures.",
-        "Implemented semantic chunking and vector search with Sentence-Transformers embeddings stored in Supabase pgvector for context-aware retrieval.",
-        "Integrated Groq-hosted LLaMA 3.1 to generate answers with timestamp-linked citations that jump video playback to the referenced segment; added auto-graded quizzes and flashcards."
+        "Built a full-stack AI study platform that turns YouTube lecture links and raw lecture notes into structured study kits with real-time SSE streaming.",
+        "Engineered a multi-strategy transcript extraction engine with InnerTube fallback and automatic chunking for lectures exceeding 60k characters.",
+        "Integrated Google Gemini with automatic model fallback and local Ollama support, validated with strict Zod schemas and self-repair loops.",
+        "Developed an active recall study interface with Three.js 3D landing visuals, interactive flashcards, Exam Radar, and a Combat Quiz Arena."
       ],
       workflowSteps: [
-        { step: "01", name: "Media Ingestion", detail: "FFmpeg audio extraction for local files & YouTube Transcript API parsing for stream feeds" },
-        { step: "02", name: "High-Speed Transcription", detail: "Local faster-whisper model runs speech-to-text with precise segment timecodes" },
-        { step: "03", name: "Vector Indexing", detail: "Sentence-Transformers semantic chunking stored in Supabase pgvector embedding indexes" },
-        { step: "04", name: "RAG Synthesis", detail: "Groq LLaMA 3.1 context injection producing answers with timestamp video jumps & quizzes" }
+        { step: "01", name: "Input & Transcript Extraction", detail: "Accepts YouTube lecture URLs or pasted notes; extracts clean transcripts using a multi-strategy YouTube caption & InnerTube fallback fetcher (youtube-transcript + InnerTube IOS/WEB + watch-page parser)." },
+        { step: "02", name: "Streaming AI Synthesis", detail: "Streams real-time progress over Server-Sent Events (SSE), auto-chunks long lectures (>60k chars), and runs a modular AI provider (GeminiProvider with automatic fallback across Gemini Flash models, or LocalProvider via Ollama)." },
+        { step: "03", name: "Schema Validation & Self-Repair", detail: "Validates the generated JSON with Zod, normalizes concept links across all study modules, computes reading compression stats, and automatically retries with error feedback if validation fails." },
+        { step: "04", name: "Interactive Study & Recall UI", detail: "Renders a 3D Three.js landing canvas, executive Quick Takes, Key Concepts, Exam Radar, Flashcards, Combat Quiz Arena, and Knowledge Score tracking in React 19 with JWT authentication." }
       ],
-      liveDemo: "https://github.com/Daks9h",
-      github: "https://github.com/Daks9h",
+      liveDemo: "https://learn-faster.onrender.com/",
+      github: "https://github.com/Daks9h/learn-faster",
       imagePlaceholderColor: "from-cyan-900/60 to-blue-900/60"
     },
     {

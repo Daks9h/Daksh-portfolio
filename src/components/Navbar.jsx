@@ -103,7 +103,8 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
               [[
             </span>
             <span 
-              className="text-[11px] sm:text-sm lg:text-base font-bold tracking-wider sm:tracking-widest text-white group-hover:text-cyan-300 transition-colors px-1.5 sm:px-2"
+              id="navbar-brand-logo"
+              className="text-[11px] sm:text-sm lg:text-base font-bold tracking-wider sm:tracking-widest text-white group-hover:text-cyan-300 transition-colors px-1.5 sm:px-2 nav-brand-logo inline-block"
               style={{ fontFamily: "'Michroma', sans-serif" }}
             >
               DAKSH.L

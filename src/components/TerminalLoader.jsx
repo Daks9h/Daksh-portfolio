@@ -14,13 +14,13 @@ export default function TerminalLoader({ onComplete }) {
   const [typedSubtitle, setTypedSubtitle] = useState('');
   const [isExiting, setIsExiting] = useState(false);
 
-  const fullTitle = 'Build the future';
-  const fullSubtitle = 'Ship faster with terminal-native developer tools...';
+  const fullTitle = 'Daksh Lalwani';
+  const fullSubtitle = 'Full-stack developer building MERN & applied AI systems.';
 
   const bullets = [
-    'Zero-config deployment to the edge',
-    'Instant rollbacks & preview branches',
-    'Built-in analytics & monitoring',
+    'React, Node.js, FastAPI & applied AI pipelines',
+    '260+ DSA problems & production web builds',
+    'Interactive ML console & live case studies',
   ];
 
   const handleFinish = () => {
@@ -148,11 +148,12 @@ export default function TerminalLoader({ onComplete }) {
         aria-hidden="true"
       />
 
-      {/* Top Bar with Status and Quick Skip */}
+      {/* Top Bar with Portfolio Identity and Quick Skip */}
       <header className="absolute top-6 left-6 right-6 sm:left-12 sm:right-12 md:left-20 md:right-20 flex items-center justify-between text-xs text-white/40 z-20">
-        <div className="flex items-center gap-2 font-mono">
+        <div className="flex items-center gap-2 font-mono tracking-wider">
           <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
-          <span>TERMINAL // INIT</span>
+          <span className="text-white/70">DAKSH.L</span>
+          <span className="text-white/30 hidden sm:inline">// PORTFOLIO</span>
         </div>
         <button
           onClick={handleFinish}
@@ -166,17 +167,17 @@ export default function TerminalLoader({ onComplete }) {
       {/* Main Terminal Content - Strictly Left-Aligned per House Defaults */}
       <main className="relative z-20 max-w-4xl text-left space-y-6 sm:space-y-8">
         
-        {/* Prompt Label: ~/project $ generate landing */}
-        <div className="text-[13px] sm:text-sm font-mono text-white/50 tracking-[0.2em] uppercase">
-          ~/project $ generate landing
+        {/* Prompt Label */}
+        <div className="text-[13px] sm:text-sm font-mono text-white/50 tracking-[0.15em] uppercase">
+          ~/daksh-lalwani $ init portfolio
         </div>
 
-        {/* Title: Build the future */}
+        {/* Title */}
         <div className="min-h-[3rem] sm:min-h-[4.5rem] flex items-baseline">
           <h1
-            className="text-4xl sm:text-6xl md:text-7xl font-extralight tracking-[-0.04em] leading-[0.95] text-[#22c55e]"
+            className="text-3xl sm:text-6xl md:text-7xl font-extralight tracking-[-0.04em] leading-[0.95] text-[#22c55e]"
             style={{
-              fontSize: 'clamp(2.5rem, 7vw, 4.5rem)',
+              fontSize: 'clamp(2rem, 7vw, 4.5rem)',
               textShadow: '0 0 20px rgba(34, 197, 94, 0.35)',
             }}
           >
@@ -236,13 +237,13 @@ export default function TerminalLoader({ onComplete }) {
         {/* Button & Idle Terminal Prompt */}
         {phase === 'DONE' && (
           <div className="pt-4 space-y-6 animate-[fadeInUp_500ms_ease-out_forwards]">
-            {/* Get Started Button */}
+            {/* Enter Portfolio Button */}
             <div>
               <button
                 onClick={handleFinish}
                 className="group relative inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#22c55e] text-[#0a0a0a] font-mono text-[13px] font-semibold uppercase tracking-[0.15em] transition-all duration-300 hover:scale-105 hover:bg-[#4ade80] hover:shadow-[0_0_28px_rgba(34,197,94,0.55)] focus:outline-none focus:ring-2 focus:ring-white/50 active:scale-95"
               >
-                <span>Get Started</span>
+                <span>Enter Portfolio</span>
                 <span className="font-bold inline-block transition-transform duration-300 group-hover:animate-[arrowNudge_800ms_infinite_ease-in-out]">
                   →
                 </span>

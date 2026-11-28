@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, ChevronDown, ChevronUp, Layers, ArrowUpRight } from 'lucide-react';
+import { ChevronDown, ChevronUp, Layers, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 import { portfolioData } from '../data/portfolioData';
 import LaserButton from '../components/LaserButton';
@@ -46,8 +46,8 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* Projects Grid - 2 columns per row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {filteredProjects.map((proj) => {
             const isWorkflowOpen = !!expandedWorkflow[proj.id];
             return (
@@ -55,31 +55,61 @@ export default function Projects() {
                 key={proj.id}
                 className="cyber-card rounded-xl border border-white/[0.08] overflow-hidden flex flex-col justify-between group shadow-lg"
               >
-                {/* Visual Banner */}
-                <div className={`h-40 sm:h-44 relative bg-gradient-to-br ${proj.imagePlaceholderColor} p-4 sm:p-6 flex flex-col justify-between border-b border-white/[0.08] overflow-hidden`}>
-                  <div className="flex items-center justify-between z-10">
-                    <span className="font-mono text-xs font-semibold text-cyan-200 bg-[#07090e]/80 px-2.5 py-1 rounded-md border border-white/[0.08]">
-                      {proj.id.replace('_', ' ')} • {proj.year}
-                    </span>
-                    <span className="font-mono text-[10px] font-medium text-emerald-300 bg-[#07090e]/80 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                      Deployed
-                    </span>
-                  </div>
-
-                  <div className="z-10">
-                    <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
-                      {proj.title}
-                    </h3>
-                    <p className="text-xs text-slate-200 mt-1 line-clamp-1 font-medium">
-                      {proj.subtitle}
-                    </p>
-                  </div>
+                {/* Dedicated Project Image Space (16:9) */}
+                <div className={`aspect-video w-full relative bg-gradient-to-br ${proj.imagePlaceholderColor} border-b border-white/[0.08] overflow-hidden flex items-center justify-center`}>
+                  {proj.image ? (
+                    <img
+                      src={proj.image}
+                      alt={`${proj.title} preview`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full relative flex flex-col items-center justify-center gap-2.5 bg-[#07090e]/40">
+                      <div
+                        className="absolute inset-0 opacity-20 pointer-events-none"
+                        style={{
+                          backgroundImage:
+                            'linear-gradient(to right, rgba(56,189,248,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.18) 1px, transparent 1px)',
+                          backgroundSize: '28px 28px',
+                        }}
+                      />
+                      <div className="relative z-10 flex flex-col items-center gap-2 text-slate-400/80">
+                        <div className="p-3 rounded-lg bg-[#0d111a]/80 border border-white/[0.08] group-hover:border-cyan-500/30 transition-colors">
+                          <ImageIcon className="w-6 h-6 text-cyan-400/70" />
+                        </div>
+                        <span className="font-mono text-[11px] tracking-widest uppercase text-slate-400">
+                          {proj.title} // PREVIEW SPACE
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Card Body */}
-                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4 sm:space-y-5">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 sm:space-y-5">
                   <div>
+                    {/* Top Meta & Status */}
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="font-mono text-xs font-semibold text-cyan-200 bg-[#07090e]/80 px-2.5 py-1 rounded-md border border-white/[0.08]">
+                        {proj.id.replace('_', ' ')} • {proj.year}
+                      </span>
+                      <span className="font-mono text-[10px] font-medium text-emerald-300 bg-[#07090e]/80 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Deployed
+                      </span>
+                    </div>
+
+                    {/* Title & Subtitle */}
+                    <div className="mb-3">
+                      <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+                        {proj.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                        {proj.subtitle}
+                      </p>
+                    </div>
+
                     <p className="text-slate-300 text-sm leading-relaxed mb-4">
                       {proj.description}
                     </p>

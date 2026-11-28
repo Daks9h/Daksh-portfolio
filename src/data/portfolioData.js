@@ -106,6 +106,7 @@ export const portfolioData = {
       ],
       liveDemo: "https://learn-faster.onrender.com/",
       github: "https://github.com/Daks9h/learn-faster",
+      image: "",
       imagePlaceholderColor: "from-cyan-900/60 to-blue-900/60"
     },
     {
@@ -130,6 +131,7 @@ export const portfolioData = {
       ],
       liveDemo: "https://github.com/Daks9h",
       github: "https://github.com/Daks9h",
+      image: "",
       imagePlaceholderColor: "from-blue-900/60 to-purple-900/60"
     },
     {
@@ -153,6 +155,7 @@ export const portfolioData = {
       ],
       liveDemo: "https://github.com/Daks9h",
       github: "https://github.com/Daks9h",
+      image: "",
       imagePlaceholderColor: "from-amber-900/60 to-cyan-900/60"
     }
   ],

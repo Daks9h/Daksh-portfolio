@@ -100,19 +100,15 @@ export default function Projects() {
                       </span>
                     </div>
 
-                    {/* Title & Subtitle */}
-                    <div className="mb-2">
+                    {/* Title & Concise One-Line Description */}
+                    <div className="mb-3">
                       <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-cyan-300 transition-colors leading-tight">
                         {proj.title}
                       </h3>
-                      <p className="text-xs text-slate-300 mt-0.5 font-medium line-clamp-1">
+                      <p className="text-xs sm:text-[13px] text-slate-300 mt-1 font-medium line-clamp-1">
                         {proj.subtitle}
                       </p>
                     </div>
-
-                    <p className="text-slate-300 text-xs sm:text-[13px] leading-snug mb-3 line-clamp-3">
-                      {proj.description}
-                    </p>
 
                     {/* Tech Badges */}
                     <div className="flex flex-wrap gap-1.5">

@@ -1,3 +1,6 @@
+import carepulsePreview from '../assets/carepulse-preview.jpg';
+import homifyPreview from '../assets/homify-preview.jpg';
+
 export const portfolioData = {
   personal: {
     name: "DAKSH LALWANI",
@@ -131,7 +134,7 @@ export const portfolioData = {
       ],
       liveDemo: "https://github.com/Daks9h",
       github: "https://github.com/Daks9h",
-      image: "",
+      image: homifyPreview,
       imagePlaceholderColor: "from-blue-900/60 to-purple-900/60"
     },
     {
@@ -157,6 +160,31 @@ export const portfolioData = {
       github: "https://github.com/Daks9h",
       image: "",
       imagePlaceholderColor: "from-amber-900/60 to-cyan-900/60"
+    },
+    {
+      id: "PROJ_04",
+      year: "2026",
+      title: "CARE PULSE",
+      subtitle: "Multilingual Healthcare Triage, Hospital Discovery & Emergency SOS Platform",
+      category: "AI",
+      tags: ["React.js", "Node.js", "Express.js", "FastAPI", "Supabase", "Tailwind CSS", "shadcn/ui", "Groq AI", "Telegram Bot"],
+      description: "Multilingual healthcare triage, hospital discovery, and emergency SOS platform featuring a 12-language React dashboard, Web Speech API symptom input, Leaflet hospital routing, FastAPI + Groq AI clinical triage with Gemini fallback, and Supabase Row-Level Security.",
+      bullets: [
+        "Built a 12-language React (Vite) + Tailwind CSS + shadcn/ui healthcare dashboard with Light/Dark mode, Web Speech API voice/text input, and an interactive Leaflet hospital map.",
+        "Engineered an authenticated Node.js/Express REST API handling symptom logs, Overpass/OpenStreetMap nearby hospital routing, PDFKit medical report generation, and Telegram Bot Care Circle SOS alerts with live GPS.",
+        "Developed a Python/FastAPI AI Triage Engine for clinical symptom extraction, red-flag emergency detection, 1–10 urgency scoring, and Health Copilot powered by Groq API (openai/gpt-oss-120b) with Gemini fallback.",
+        "Configured Supabase PostgreSQL with Row-Level Security across users, symptom_timeline, appointments, family_members, emergency_logs, and medical_qr tables."
+      ],
+      workflowSteps: [
+        { step: "01", name: "Client Layer (Vercel)", detail: "React (Vite) + Tailwind CSS + shadcn/ui sidebar dashboard, Light/Dark mode, 12-language instant switcher, Web Speech API voice/text input, and Leaflet interactive hospital map." },
+        { step: "02", name: "API & Safety Layer (Render — Node.js / Express)", detail: "Authenticated REST API handling symptom logs, Overpass/OpenStreetMap nearby hospital routing, PDFKit medical report generation, and Telegram Bot Care Circle SOS alerts with live GPS." },
+        { step: "03", name: "AI Triage Engine (Render — Python / FastAPI)", detail: "Clinical symptom extraction, red-flag emergency detection, 1–10 urgency scoring, progression summaries, and Health Copilot powered by Groq API (openai/gpt-oss-120b) with Gemini fallback." },
+        { step: "04", name: "Database & Auth (Supabase)", detail: "PostgreSQL with Row-Level Security across users, symptom_timeline, appointments, family_members, emergency_logs, and medical_qr tables." }
+      ],
+      liveDemo: "https://care-pulse-flax.vercel.app/",
+      github: "https://github.com/Daks9h/Carepulse",
+      image: carepulsePreview,
+      imagePlaceholderColor: "from-cyan-900/60 to-sky-900/60"
     }
   ],
 

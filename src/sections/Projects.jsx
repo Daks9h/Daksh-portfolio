@@ -56,13 +56,13 @@ export default function Projects() {
                 className="cyber-card rounded-xl border border-white/[0.08] overflow-hidden flex flex-col justify-between group shadow-lg"
               >
                 {/* Dedicated Project Image Space */}
-                <div className={`h-36 sm:h-44 lg:h-48 w-full relative bg-gradient-to-br ${proj.imagePlaceholderColor} border-b border-white/[0.08] overflow-hidden flex items-center justify-center shrink-0`}>
+                <div className={`aspect-[2/1] w-full relative bg-[#07090e] bg-gradient-to-br ${proj.imagePlaceholderColor} border-b border-white/[0.08] overflow-hidden flex items-center justify-center shrink-0`}>
                   {proj.image ? (
                     <img
                       src={proj.image}
                       alt={`${proj.title} preview`}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
                     />
                   ) : (
                     <div className="w-full h-full relative flex flex-col items-center justify-center gap-2 bg-[#07090e]/40">

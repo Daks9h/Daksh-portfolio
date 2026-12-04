@@ -375,22 +375,6 @@ export default function ForgeIntroSplash({ onComplete }) {
             </span>
           ))}
         </div>
-
-        {/* Eyebrow Subtitle: Expands tracking beneath the forged wordmark */}
-        <motion.p
-          initial={{ opacity: 0, letterSpacing: '0.45em' }}
-          animate={{
-            opacity: stage === 'forge' ? 1 : 0,
-            letterSpacing: stage === 'forge' ? '0.24em' : '0.45em',
-          }}
-          transition={{
-            duration: stage === 'forge' ? 0.8 : 0.25,
-            delay: stage === 'forge' ? DOT_IMPACT - 0.1 : 0,
-          }}
-          className="font-mono text-cyan-400/80 absolute top-[calc(100%+24px)] text-[10px] sm:text-xs tracking-widest whitespace-nowrap uppercase drop-shadow-[0_0_8px_rgba(6,182,212,0.4)]"
-        >
-          FULL-STACK WEB & RAG ARCHITECT
-        </motion.p>
       </motion.div>
     </div>
   );
